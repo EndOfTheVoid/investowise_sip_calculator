@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SIP Sustainability Calculator</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>SIP Sustainability Calculator</h1>
+    <p class="subtitle">
+        Estimate a sustainable SIP range based on your income, expenses,
+        financial safety buffer, and comfort with short-term market fluctuations.
+    </p>
+
+    <!-- INCOME -->
+    <div class="block">
+        <label>Monthly take-home income (₹)</label>
+        <input type="range" id="income" min="25000" max="500000" step="5000" value="80000">
+        <div class="value" id="incomeValue"></div>
+    </div>
+
+    <!-- ESSENTIAL EXPENSES -->
+    <div class="block">
+        <label>Essential expenses (% of income)</label>
+        <input type="range" id="essential" min="20" max="80" step="5" value="45">
+        <div class="value" id="essentialValue"></div>
+    </div>
+
+    <!-- DISCRETIONARY EXPENSES -->
+    <div class="block">
+        <label>Discretionary / lifestyle spending (% of income)</label>
+        <input type="range" id="discretionary" min="5" max="40" step="5" value="15">
+        <div class="value" id="discretionaryValue"></div>
+    </div>
+
+    <!-- EMERGENCY BUFFER -->
+    <div class="block">
+        <label>
+            Emergency savings buffer
+            <span class="hint">(If income stopped today, how long could you manage essential expenses?)</span>
+        </label>
+        <select id="buffer">
+            <option value="0.40">Less than 1 month</option>
+            <option value="0.25">1–3 months</option>
+            <option value="0.10">3–6 months</option>
+            <option value="0.00">More than 6 months</option>
+        </select>
+    </div>
+
+    <!-- RISK TOLERANCE -->
+    <div class="block">
+        <label>
+            Ability to handle short-term market downturns
+            <span class="hint">(Temporary 10–20% portfolio declines)</span>
+        </label>
+        <select id="risk">
+            <option value="0.75">Very uncomfortable</option>
+            <option value="0.90">Uncomfortable but manageable</option>
+            <option value="1.00">Mostly comfortable</option>
+            <option value="1.10">Comfortable / opportunity-focused</option>
+        </select>
+    </div>
+
+    <!-- SACRIFICE TOLERANCE -->
+    <div class="block">
+        <label>Willingness to adjust lifestyle to invest</label>
+        <select id="sacrifice">
+            <option value="0.00">No lifestyle changes</option>
+            <option value="0.05">Small discretionary cuts</option>
+            <option value="0.10">Delay large purchases</option>
+            <option value="0.15">Aggressive expense optimisation</option>
+        </select>
+    </div>
+
+    <button onclick="calculateSIP()">Calculate SIP Range</button>
+
+    <!-- RESULTS -->
+    <div class="results" id="results">
+        <h2>Suggested Monthly SIP Range</h2>
+
+        <div class="sip-card">
+            <div class="sip-range" id="sipRange"></div>
+
+            <!-- <div class="sip-scale">
+                <span>Easy to sustain</span>
+                <span>Balanced</span>
+                <span>Requires sacrifice</span>
+            </div> -->
+        </div>
+
+        <p class="disclaimer">
+            This range prioritises long-term consistency over short-term maximisation.
+            You can revise your SIP anytime if your financial situation changes.
+        </p>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
